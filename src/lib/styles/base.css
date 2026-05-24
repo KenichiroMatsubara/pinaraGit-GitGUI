@@ -1,0 +1,319 @@
+@import './tokens.css';
+
+/* =========================================================================
+   PinaraGit — Base / Reset
+   Cross-OS normalisation. Disable native form chrome and unify defaults.
+   ========================================================================= */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	-moz-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+	font-family: var(--font-sans);
+	font-size: var(--text-base);
+	line-height: var(--leading-base);
+	font-weight: var(--weight-regular);
+	color: var(--text-primary);
+	background: var(--bg-app);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	font-synthesis: none;
+	font-feature-settings: 'cv11', 'ss01', 'ss03';
+}
+
+/* Disable native dragging of images, fully */
+img,
+svg {
+	-webkit-user-drag: none;
+	user-select: none;
+}
+
+/* No text selection in chrome; let panels opt-in */
+body {
+	user-select: none;
+	cursor: default;
+}
+
+/* Inputs / textareas / code regions get text selection back */
+input,
+textarea,
+[contenteditable='true'],
+.selectable,
+pre,
+code {
+	user-select: text;
+	cursor: text;
+}
+
+/* Buttons */
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: none;
+	padding: 0;
+	margin: 0;
+	cursor: pointer;
+	text-align: inherit;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+button:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+	border-radius: var(--radius-xs);
+}
+
+/* Form fields */
+input,
+textarea,
+select {
+	font: inherit;
+	color: var(--text-primary);
+	background: var(--bg-elevated);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 5px 8px;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input::placeholder,
+textarea::placeholder {
+	color: var(--text-muted);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px var(--accent-subtle);
+}
+
+/* Links */
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+/* Headings — strip default sizes */
+h1, h2, h3, h4, h5, h6 {
+	font-weight: var(--weight-semibold);
+	line-height: var(--leading-tight);
+}
+
+/* Lists — strip default style */
+ul, ol {
+	list-style: none;
+}
+
+/* Scrollbars — consistent across OSes (WebKit/Blink) */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background: var(--scrollbar-thumb);
+	border-radius: var(--radius-pill);
+	border: 2px solid transparent;
+	background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--scrollbar-thumb-hover);
+	background-clip: content-box;
+	border: 2px solid transparent;
+}
+::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+/* Firefox */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* =========================================================================
+   Shared utility classes
+   ========================================================================= */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-3);
+	padding: 5px 10px;
+	min-height: 26px;
+	border-radius: var(--radius-sm);
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+	border: 1px solid var(--border);
+	transition: background var(--transition-fast), border-color var(--transition-fast);
+	white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+	background: var(--bg-hover);
+	border-color: var(--border-strong);
+}
+
+.btn:active:not(:disabled) {
+	background: var(--bg-pressed);
+}
+
+.btn-primary {
+	background: var(--accent);
+	color: var(--text-on-accent);
+	border-color: transparent;
+}
+
+.btn-primary:hover:not(:disabled) {
+	background: var(--accent-hover);
+	border-color: transparent;
+}
+
+.btn-primary:active:not(:disabled) {
+	background: var(--accent-pressed);
+}
+
+.btn-ghost {
+	background: transparent;
+	border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+	background: var(--bg-hover);
+	border-color: transparent;
+}
+
+.btn-danger {
+	color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+	background: rgba(229, 86, 74, 0.10);
+}
+
+.btn-sm {
+	padding: 3px 8px;
+	min-height: 22px;
+	font-size: var(--text-xs);
+}
+
+/* Section/panel header — used by all list/diff panels */
+.panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding: 0 var(--space-5);
+	height: 32px;
+	flex-shrink: 0;
+	font-size: var(--text-xs);
+	font-weight: var(--weight-semibold);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--text-secondary);
+	background: var(--bg-subtle);
+	border-bottom: 1px solid var(--border);
+}
+
+/* Status indicator badges (used on file rows) */
+.status-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	font-size: 10px;
+	font-weight: var(--weight-bold);
+	border-radius: var(--radius-xs);
+	flex-shrink: 0;
+}
+
+/* Empty-state container */
+.empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-4);
+	padding: var(--space-10);
+	color: var(--text-secondary);
+	text-align: center;
+}
+
+/* Toast */
+.toast {
+	position: fixed;
+	bottom: 40px;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 8px 14px;
+	background: var(--bg-elevated);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-md);
+	z-index: var(--z-toast);
+	font-size: var(--text-sm);
+}
+
+/* Error banner */
+.error-banner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 8px 14px;
+	background: rgba(229, 86, 74, 0.10);
+	color: var(--danger);
+	border-bottom: 1px solid var(--border);
+	font-size: var(--text-sm);
+}
+
+/* Drag region: marks an element as a Tauri window-drag handle */
+.drag-region {
+	-webkit-app-region: drag;
+	app-region: drag;
+	cursor: grab;
+}
+
+.drag-region:active {
+	cursor: grabbing;
+}
+
+.no-drag {
+	-webkit-app-region: no-drag;
+	app-region: no-drag;
+}
